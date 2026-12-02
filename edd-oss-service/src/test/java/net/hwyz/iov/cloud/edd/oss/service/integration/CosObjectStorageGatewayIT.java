@@ -45,6 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class CosObjectStorageGatewayIT {
 
     private static final String JPEG_BYTES = "fake-jpeg-content";
+    private static final String MP4_BYTES = "fake-mp4-content";
 
     private static COSClient cosClient;
     private static CosObjectStorageGateway gateway;
@@ -92,6 +93,45 @@ class CosObjectStorageGatewayIT {
 
         gateway.deleteObject(bucket, key);
         assertEquals(404, get(publicUrl).statusCode());
+    }
+
+    @Test
+    @DisplayName("视频与封面分别 PUT/HEAD/公开访问/删除（EDD-OSS-DSN-CR-004 §12）")
+    void videoAndCoverRoundTrip() throws Exception {
+        String objectId = UUID.randomUUID().toString();
+        String videoKey = "videos/it/" + objectId + ".mp4";
+        String coverKey = "videos/it/" + objectId + "/cover.jpg";
+        String videoUrl = gateway.generateUploadUrl(bucket, videoKey, "video/mp4", Instant.now().plusSeconds(300));
+        String coverUrl = gateway.generateUploadUrl(bucket, coverKey, "image/jpeg", Instant.now().plusSeconds(300));
+        assertEquals(200, put(videoUrl, "video/mp4", MP4_BYTES).statusCode());
+        assertEquals(200, put(coverUrl, "image/jpeg", JPEG_BYTES).statusCode());
+
+        CosObjectMetadata videoMetadata = gateway.headObject(bucket, videoKey);
+        assertNotNull(videoMetadata);
+        assertEquals("video/mp4", videoMetadata.getContentType());
+        assertEquals(MP4_BYTES.getBytes(StandardCharsets.UTF_8).length, videoMetadata.getContentLength());
+        assertNotNull(videoMetadata.getEtag());
+        CosObjectMetadata coverMetadata = gateway.headObject(bucket, coverKey);
+        assertNotNull(coverMetadata);
+        assertEquals("image/jpeg", coverMetadata.getContentType());
+
+        assertEquals(200, get(gateway.buildPublicUrl(region, bucket, videoKey)).statusCode());
+        assertEquals(200, get(gateway.buildPublicUrl(region, bucket, coverKey)).statusCode());
+
+        gateway.deleteObject(bucket, videoKey);
+        gateway.deleteObject(bucket, coverKey);
+        assertEquals(404, get(gateway.buildPublicUrl(region, bucket, videoKey)).statusCode());
+        assertEquals(404, get(gateway.buildPublicUrl(region, bucket, coverKey)).statusCode());
+    }
+
+    @Test
+    @DisplayName("视频使用错误 Content-Type 时 COS 拒绝上传")
+    void videoWrongContentTypeRejected() throws Exception {
+        String key = "videos/it/" + UUID.randomUUID() + ".mp4";
+        String uploadUrl = gateway.generateUploadUrl(bucket, key, "video/mp4", Instant.now().plusSeconds(300));
+        HttpResponse<String> put = put(uploadUrl, "video/webm", MP4_BYTES);
+        assertTrue(put.statusCode() == 403 || put.statusCode() == 400, "错误 Content-Type 未被拒绝: " + put.statusCode());
+        gateway.deleteObject(bucket, key);
     }
 
     @Test

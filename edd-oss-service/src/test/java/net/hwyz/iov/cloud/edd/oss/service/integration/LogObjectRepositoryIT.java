@@ -271,7 +271,10 @@ class LogObjectRepositoryIT {
 
     @SpringBootConfiguration
     @ImportAutoConfiguration({DataSourceAutoConfiguration.class, DataSourceTransactionManagerAutoConfiguration.class,
-            TransactionAutoConfiguration.class, FlywayAutoConfiguration.class, MyBatisPlusConfig.class})
+            TransactionAutoConfiguration.class, FlywayAutoConfiguration.class, MyBatisPlusConfig.class,
+            com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration.class,
+            com.baomidou.mybatisplus.autoconfigure.MybatisPlusLanguageDriverAutoConfiguration.class,
+            com.github.pagehelper.autoconfigure.PageHelperAutoConfiguration.class})
     @MapperScan("net.hwyz.iov.cloud.edd.oss.service.infrastructure.persistence.mapper")
     @ComponentScan(basePackageClasses = LogObjectRepositoryImpl.class)
     @Import(MyBatisMetaObjectHandler.class)

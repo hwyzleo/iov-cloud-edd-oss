@@ -117,6 +117,53 @@ public enum OssErrorCode implements ErrorCode {
     LOG_CONTENT_TYPE_MISMATCH("OSS-811025", "Uploaded log content type does not match declared content type",
             HttpStatus.UNPROCESSABLE_ENTITY),
     /**
+     * 视频 MIME/扩展名不受支持（EDD-OSS-DSN-CR-004 §10）
+     */
+    VIDEO_UNSUPPORTED_MIME("OSS-811026", "Unsupported video type or extension", HttpStatus.BAD_REQUEST),
+    /**
+     * 视频扩展名与声明 MIME 不匹配
+     */
+    VIDEO_MIME_EXTENSION_MISMATCH("OSS-811027",
+            "Video file extension does not match declared content type", HttpStatus.BAD_REQUEST),
+    /**
+     * 视频声明大小非法
+     */
+    VIDEO_INVALID_DECLARED_SIZE("OSS-811028", "Declared video size is out of range", HttpStatus.BAD_REQUEST),
+    /**
+     * 封面 MIME/扩展名/大小非法
+     */
+    VIDEO_COVER_INVALID("OSS-811029", "Video cover declaration is invalid", HttpStatus.BAD_REQUEST),
+    /**
+     * 视频对象不存在或不属于调用方
+     */
+    VIDEO_NOT_FOUND("OSS-811030", "Video object not found", HttpStatus.NOT_FOUND),
+    /**
+     * 视频 PENDING 已过期
+     */
+    VIDEO_UPLOAD_EXPIRED("OSS-811031", "Video upload task has expired", HttpStatus.CONFLICT),
+    /**
+     * 视频状态不允许操作
+     */
+    VIDEO_STATE_CONFLICT("OSS-811032", "Operation is not allowed in current video state", HttpStatus.CONFLICT),
+    /**
+     * 视频 COS 对象尚不存在
+     */
+    VIDEO_NOT_UPLOADED("OSS-811033", "Video object has not been uploaded", HttpStatus.UNPROCESSABLE_ENTITY),
+    /**
+     * 视频实际大小非法
+     */
+    VIDEO_ACTUAL_SIZE_INVALID("OSS-811034", "Uploaded video size is invalid", HttpStatus.UNPROCESSABLE_ENTITY),
+    /**
+     * 视频实际 MIME 不支持或不一致
+     */
+    VIDEO_ACTUAL_MIME_INVALID("OSS-811035", "Uploaded video content type is invalid",
+            HttpStatus.UNPROCESSABLE_ENTITY),
+    /**
+     * 封面对象不存在或实际元数据非法
+     */
+    VIDEO_COVER_INVALID_ACTUAL("OSS-811036", "Uploaded video cover is missing or invalid",
+            HttpStatus.UNPROCESSABLE_ENTITY),
+    /**
      * 未分类内部错误
      */
     INTERNAL_ERROR("OSS-811016", "Internal server error", HttpStatus.INTERNAL_SERVER_ERROR);

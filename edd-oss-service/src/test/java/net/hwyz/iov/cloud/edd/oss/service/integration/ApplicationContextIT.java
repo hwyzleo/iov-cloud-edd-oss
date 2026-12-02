@@ -2,13 +2,17 @@ package net.hwyz.iov.cloud.edd.oss.service.integration;
 
 import net.hwyz.iov.cloud.edd.oss.service.Application;
 import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.mpt.MptImageController;
+import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.mpt.MptVideoController;
 import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.service.ServiceImageController;
 import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.service.ServiceLogObjectController;
+import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.service.ServiceVideoController;
 import net.hwyz.iov.cloud.edd.oss.service.application.port.gateway.ObjectStorageGateway;
 import net.hwyz.iov.cloud.edd.oss.service.application.service.ImageAppService;
 import net.hwyz.iov.cloud.edd.oss.service.application.service.LogObjectAppService;
+import net.hwyz.iov.cloud.edd.oss.service.application.service.VideoAppService;
 import net.hwyz.iov.cloud.edd.oss.service.domain.repository.ImageObjectRepository;
 import net.hwyz.iov.cloud.edd.oss.service.domain.repository.LogObjectRepository;
+import net.hwyz.iov.cloud.edd.oss.service.domain.repository.VideoObjectRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
@@ -57,6 +61,10 @@ class ApplicationContextIT {
         assertNotNull(applicationContext.getBean(LogObjectAppService.class));
         assertNotNull(applicationContext.getBean(LogObjectRepository.class));
         assertNotNull(applicationContext.getBean(ServiceLogObjectController.class));
+        assertNotNull(applicationContext.getBean(VideoAppService.class));
+        assertNotNull(applicationContext.getBean(VideoObjectRepository.class));
+        assertNotNull(applicationContext.getBean(ServiceVideoController.class));
+        assertNotNull(applicationContext.getBean(MptVideoController.class));
         // 框架新增的 X-Caller-Service 自动配置必须在服务内生效
         assertNotNull(applicationContext.getBean("serviceCallerFeignInterceptor"));
     }
