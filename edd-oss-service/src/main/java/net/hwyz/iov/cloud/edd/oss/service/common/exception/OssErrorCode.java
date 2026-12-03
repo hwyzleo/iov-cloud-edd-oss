@@ -164,6 +164,71 @@ public enum OssErrorCode implements ErrorCode {
     VIDEO_COVER_INVALID_ACTUAL("OSS-811036", "Uploaded video cover is missing or invalid",
             HttpStatus.UNPROCESSABLE_ENTITY),
     /**
+     * 私有包 businessType 不在白名单（EDD-OSS-DSN-CR-005 §10）
+     */
+    PRIVATE_PACKAGE_BUSINESS_TYPE_INVALID("OSS-811037", "Unsupported private package business type",
+            HttpStatus.BAD_REQUEST),
+    /**
+     * 私有包声明大小非法
+     */
+    PRIVATE_PACKAGE_INVALID_DECLARED_SIZE("OSS-811038", "Declared private package size is out of range",
+            HttpStatus.BAD_REQUEST),
+    /**
+     * 私有包 sha256Hex 格式非法
+     */
+    PRIVATE_PACKAGE_INVALID_SHA256("OSS-811039", "Private package sha256 must be 64 lowercase hexadecimal "
+            + "characters", HttpStatus.BAD_REQUEST),
+    /**
+     * 私有包 contentType 不在白名单
+     */
+    PRIVATE_PACKAGE_UNSUPPORTED_CONTENT_TYPE("OSS-811040", "Unsupported private package content type",
+            HttpStatus.BAD_REQUEST),
+    /**
+     * 私有包 ttlSeconds 非法
+     */
+    PRIVATE_PACKAGE_INVALID_TTL("OSS-811041", "Invalid private package upload ttlSeconds",
+            HttpStatus.BAD_REQUEST),
+    /**
+     * 私有包登记不存在
+     */
+    PRIVATE_PACKAGE_NOT_FOUND("OSS-811042", "Private package registration not found", HttpStatus.NOT_FOUND),
+    /**
+     * 目标私有包不属于当前调用方
+     */
+    PRIVATE_PACKAGE_NOT_OWNER("OSS-811043", "Private package does not belong to the caller",
+            HttpStatus.FORBIDDEN),
+    /**
+     * 同 (callerService,businessType,requestId) 对应不同申请参数
+     */
+    PRIVATE_PACKAGE_IDEMPOTENCY_CONFLICT("OSS-811044",
+            "Private package upload request conflicts with an existing request", HttpStatus.CONFLICT),
+    /**
+     * 私有包状态不允许操作、已过期或非 UPLOADED 下载
+     */
+    PRIVATE_PACKAGE_STATE_CONFLICT("OSS-811045", "Operation is not allowed in current private package state",
+            HttpStatus.CONFLICT),
+    /**
+     * complete 时 COS 物理私有包对象不存在
+     */
+    PRIVATE_PACKAGE_OBJECT_MISSING("OSS-811046", "Private package object is missing in object storage",
+            HttpStatus.UNPROCESSABLE_ENTITY),
+    /**
+     * HEAD 实际大小与声明不一致
+     */
+    PRIVATE_PACKAGE_SIZE_MISMATCH("OSS-811047",
+            "Uploaded private package size does not match declared size", HttpStatus.UNPROCESSABLE_ENTITY),
+    /**
+     * HEAD 实际 Content-Type 与声明不一致
+     */
+    PRIVATE_PACKAGE_CONTENT_TYPE_MISMATCH("OSS-811048",
+            "Uploaded private package content type does not match declared content type",
+            HttpStatus.UNPROCESSABLE_ENTITY),
+    /**
+     * 签名 SHA-256 元数据缺失或与声明不一致
+     */
+    PRIVATE_PACKAGE_DIGEST_MISMATCH("OSS-811049",
+            "Uploaded private package digest does not match declared digest", HttpStatus.UNPROCESSABLE_ENTITY),
+    /**
      * 未分类内部错误
      */
     INTERNAL_ERROR("OSS-811016", "Internal server error", HttpStatus.INTERNAL_SERVER_ERROR);

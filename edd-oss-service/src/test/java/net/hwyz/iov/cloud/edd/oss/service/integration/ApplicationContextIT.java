@@ -2,16 +2,20 @@ package net.hwyz.iov.cloud.edd.oss.service.integration;
 
 import net.hwyz.iov.cloud.edd.oss.service.Application;
 import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.mpt.MptImageController;
+import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.mpt.MptPrivatePackageController;
 import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.mpt.MptVideoController;
 import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.service.ServiceImageController;
 import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.service.ServiceLogObjectController;
+import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.service.ServicePrivatePackageController;
 import net.hwyz.iov.cloud.edd.oss.service.adapter.web.controller.service.ServiceVideoController;
 import net.hwyz.iov.cloud.edd.oss.service.application.port.gateway.ObjectStorageGateway;
 import net.hwyz.iov.cloud.edd.oss.service.application.service.ImageAppService;
 import net.hwyz.iov.cloud.edd.oss.service.application.service.LogObjectAppService;
+import net.hwyz.iov.cloud.edd.oss.service.application.service.PrivatePackageAppService;
 import net.hwyz.iov.cloud.edd.oss.service.application.service.VideoAppService;
 import net.hwyz.iov.cloud.edd.oss.service.domain.repository.ImageObjectRepository;
 import net.hwyz.iov.cloud.edd.oss.service.domain.repository.LogObjectRepository;
+import net.hwyz.iov.cloud.edd.oss.service.domain.repository.PrivatePackageRepository;
 import net.hwyz.iov.cloud.edd.oss.service.domain.repository.VideoObjectRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -43,6 +47,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         "oss.storage.cos.secret-id=it-secret-id",
         "oss.storage.cos.secret-key=it-secret-key",
         "oss.log.bucket=it-log-bucket",
+        "oss.private-package.bucket=it-private-package-bucket",
         "spring.kafka.listener.auto-startup=false"
 })
 class ApplicationContextIT {
@@ -65,6 +70,10 @@ class ApplicationContextIT {
         assertNotNull(applicationContext.getBean(VideoObjectRepository.class));
         assertNotNull(applicationContext.getBean(ServiceVideoController.class));
         assertNotNull(applicationContext.getBean(MptVideoController.class));
+        assertNotNull(applicationContext.getBean(PrivatePackageAppService.class));
+        assertNotNull(applicationContext.getBean(PrivatePackageRepository.class));
+        assertNotNull(applicationContext.getBean(ServicePrivatePackageController.class));
+        assertNotNull(applicationContext.getBean(MptPrivatePackageController.class));
         // 框架新增的 X-Caller-Service 自动配置必须在服务内生效
         assertNotNull(applicationContext.getBean("serviceCallerFeignInterceptor"));
     }
